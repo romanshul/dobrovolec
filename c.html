@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доброволець. Спогади про сина — Володимир Дев’ян</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Arsenal:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Direction C: "Knyha yak dim" — warm editorial, book-first */
+  :root {
+    --sky: #E6EAEC;
+    --sheet: #F5F6F4;
+    --ink: #1C1B19;
+    --sepia: #7A5C3E;
+    --field: #5E6B4F;
+    --rule: #C5CDD1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: "Alegreya", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sepia); outline-offset: 3px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+  .masthead { padding: 1.4rem 0; font-family: "Arsenal", sans-serif; font-size: 1rem; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); }
+  .masthead nav { display: flex; gap: 1.4rem; }
+  .masthead nav a { text-decoration: none; }
+  .masthead nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Hero: the book itself as an object, title alongside */
+  .hero { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; padding: clamp(3rem, 8vw, 6.5rem) 0; }
+  .book {
+    position: relative; justify-self: center; width: min(100%, 23rem);
+    transform: rotate(-2.2deg);
+  }
+  .book img {
+    display: block; width: 100%; height: auto; border-radius: 1px 4px 4px 1px;
+    box-shadow: -10px 0 0 -6px #2A2F2B inset, 0 2px 3px rgba(28,27,25,.25), 18px 30px 50px -18px rgba(28,27,25,.55);
+  }
+  .book::after { /* spine crease */
+    content: ""; position: absolute; top: 0; bottom: 0; left: 4%; width: 2px;
+    background: linear-gradient(rgba(255,255,255,.25), rgba(0,0,0,.25));
+  }
+  .hero h1 {
+    font-family: "Cormorant Garamond", serif; font-weight: 600;
+    font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .95; margin: 0;
+  }
+  .hero .sub { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); margin: .4rem 0 1.6rem; color: var(--sepia); }
+  .hero p { max-width: 32rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; font-family: "Arsenal", sans-serif; }
+  .btn { display: inline-block; padding: .8rem 1.4rem; font-size: 1.05rem; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; }
+  .btn-solid { background: var(--ink); color: var(--sheet); }
+  .btn-solid:hover { background: #34332F; }
+  .btn-line:hover { background: var(--sheet); }
+
+  .sheet { background: var(--sheet); }
+  section.block { padding: clamp(4rem, 9vw, 7rem) 0; }
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 1.4rem; }
+
+  /* Two columns: son's portrait plate + the story */
+  .story { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .plate { margin: 0; }
+  .plate img { display: block; width: 100%; height: auto; filter: saturate(.8); }
+  .plate figcaption { font-family: "Arsenal", sans-serif; font-size: .9rem; color: var(--sepia); margin-top: .7rem; }
+  .story .text { columns: 2 17rem; column-gap: 2.5rem; }
+  .story .text p { margin: 0 0 1em; }
+  .pull { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.25; color: var(--field); margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+
+  /* Contents page, set like the printed book */
+  .toc { max-width: 44rem; margin: 0 auto; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li a { display: flex; align-items: baseline; gap: .6rem; padding: .55rem 0; text-decoration: none; }
+  .toc li a:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+  .toc .dots { flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(-.3em); min-width: 1.5rem; }
+  .toc .num { font-variant-numeric: oldstyle-nums; color: var(--sepia); }
+  .toc .note { font-family: "Arsenal", sans-serif; font-size: 1rem; color: var(--sepia); margin-top: 1.4rem; }
+
+  .film { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  video { width: 100%; aspect-ratio: 3 / 4; max-height: 36rem; object-fit: cover; background: var(--ink); display: block; }
+
+  .after { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .after img { width: 100%; height: auto; display: block; filter: saturate(.85); }
+  .after blockquote { margin: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.25; }
+  .after cite { display: block; margin-top: 1rem; font: 1rem "Arsenal", sans-serif; color: var(--sepia); font-style: normal; }
+
+  .qr { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .qr .card { display: flex; gap: .8rem; padding: .9rem; background: #fff; border: 1px solid var(--rule); }
+  .qr .card img { display: block; height: 110px; }
+  .qr .face { width: 88px; object-fit: cover; }
+  .qr .code { width: 110px; image-rendering: pixelated; }
+  .qr p { max-width: 24rem; margin: 0; }
+
+  footer { padding: 2.5rem 0 3rem; font-family: "Arsenal", sans-serif; font-size: .95rem; color: var(--sepia); border-top: 1px solid var(--rule); }
+
+  @media (max-width: 800px) {
+    .hero, .story, .film, .after { grid-template-columns: 1fr; }
+    .masthead nav { display: none; }
+    .book { width: min(80%, 18rem); }
+    .plate { max-width: 20rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <span>Володимир Дев’ян</span>
+    <nav aria-label="Розділи сторінки">
+      <a href="#story">Про сина</a>
+      <a href="#contents">Зміст</a>
+      <a href="#film">Відео</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="book">
+      <img src="assets/cover.jpg" alt="Обкладинка книги «Доброволець»" width="900" height="1273">
+    </div>
+    <div>
+      <h1>Доброволець</h1>
+      <p class="sub">Спогади про сина</p>
+      <p>Батько Володимир Олексійович Дев’ян написав цю книгу про свого сина Володимира, добровольця із Голубиного на Свалявщині, який загинув 15 грудня 2022 року під Бахмутом.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="../Доброволець_з_обкладинкою.pdf">Читати онлайн</a>
+        <a class="btn btn-line" href="../Доброволець_з_обкладинкою.pdf" download>Завантажити PDF, 17 МБ</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="block sheet" id="story">
+    <div class="wrap story">
+      <figure class="plate">
+        <img src="assets/portrait.jpg" alt="Володимир Дев’ян у сосновому лісі зі зброєю" width="1400" height="2087" loading="lazy">
+        <figcaption>Володимир у сосновому лісі</figcaption>
+      </figure>
+      <div>
+        <h2>Про що ця книга</h2>
+        <div class="text">
+          <p>Це не просто розповідь про одного із сотень тисяч мужніх захисників України. Це вистраждана кожним словом розповідь Батька про Сина, зібрана із коротких розмов, повідомлень, свідчень побратимів та власних спогадів.</p>
+          <p>Кожна сторінка розкриває правду про війну, її будні, перемоги та поразки, про щоденний героїзм наших воїнів на грані людських можливостей.</p>
+          <p>Ця історія про Синів, які садили магнолії, розв’язували з дітьми математичні задачі чи ловили рибу, а потім, в одну страшну мить, були вимушені взяти до рук зброю.</p>
+        </div>
+        <p class="pull">«Вікуся» — так він лагідно називав свій автомат, іменем дружини Вікторії.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contents">
+    <div class="wrap toc">
+      <h2>Зміст</h2>
+      <ol>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=4"><span class="name">Герої – ті, хто… <i>Наталія Петерварі</i></span><span class="dots"></span><span class="num">3</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=10"><span class="name">Важка дорога до ЗСУ</span><span class="dots"></span><span class="num">9</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=17"><span class="name">Перші кроки до мети</span><span class="dots"></span><span class="num">16</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=18"><span class="name">Навчальний центр</span><span class="dots"></span><span class="num">17</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=28"><span class="name">Дорога на фронт</span><span class="dots"></span><span class="num">27</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=41"><span class="name">Звільнення Правобережної Херсонщини</span><span class="dots"></span><span class="num">40</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=103"><span class="name">Остання позиція. Бахмут</span><span class="dots"></span><span class="num">102</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=157"><span class="name">Застиглі миті життя</span><span class="dots"></span><span class="num">156</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=161"><span class="name">Навічно з нами…</span><span class="dots"></span><span class="num">160</span></a></li>
+        <li><a href="../Доброволець_з_обкладинкою.pdf#page=169"><span class="name">Слово про автора</span><span class="dots"></span><span class="num">168</span></a></li>
+      </ol>
+      <p class="note">Натисніть розділ, щоб відкрити книгу на потрібній сторінці.</p>
+    </div>
+  </section>
+
+  <section class="block sheet" id="film">
+    <div class="wrap film">
+      <video controls preload="none" poster="assets/poster.jpg">
+        <source src="../Доброволець.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h2>Фільм пам’яті</h2>
+        <p>Фотографії Володимира від юності до фронту. Шість хвилин.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap after">
+      <img src="assets/cemetery.jpg" alt="Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища з українськими прапорами" width="1400" height="2087" loading="lazy">
+      <div>
+        <blockquote>«Ми не знаємо, як нам із цим жити. Але розуміємо, що мусимо жити, бо наш син говорив, що йде заради нас усіх».</blockquote>
+        <cite>З розділу «Навічно з нами»</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sheet">
+    <div class="wrap qr">
+      <div class="card">
+        <img class="face" src="assets/portrait.jpg" alt="" width="88" height="110">
+        <img class="code" src="assets/qr.png" alt="QR-код цієї сторінки" width="110" height="110">
+      </div>
+      <p>Наведіть камеру телефона на код, щоб відкрити цю сторінку. Його можна роздрукувати й вкласти в книгу.</p>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>Володимир Дев’ян. Доброволець. Спогади про сина. Ужгород: ФОП Ребрик А. І., 2024. ISBN 978-617-8390-39-6. Передмова Наталії Петерварі.</footer>
+</div>
+</body>
+</html>

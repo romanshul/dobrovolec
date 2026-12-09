@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доброволець — три напрями дизайну</title>
+<style>
+  /* Internal comparison page for the three design directions */
+  body { margin: 0; font: 17px/1.5 Georgia, serif; background: #e9e9e6; color: #222; }
+  header { padding: 1.5rem 2rem; }
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 0 2rem 2rem; }
+  .card h2 { font-size: 1.15rem; margin: 0 0 .3rem; font-weight: 600; }
+  .card p { margin: 0 0 .7rem; font-size: .95rem; color: #555; }
+  iframe { width: 100%; height: 78vh; border: 1px solid #ccc; background: #fff; }
+  a { color: inherit; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>«Доброволець»: три напрями дизайну. Прокручуйте кожен варіант або відкрийте його на всю сторінку.</h1></header>
+<div class="grid">
+  <div class="card"><h2><a href="a.html">A. Карпатська хвоя</a></h2><p>Документальний, живий. Кольорове фото, сосновий ліс, розділи книги як його дорога.</p><iframe src="a.html" title="Варіант A"></iframe></div>
+  <div class="card"><h2><a href="b.html">B. Монументальна тиша</a></h2><p>Камінь і папір. Чорно-біле фото, як на меморіальній дошці, усе по центру.</p><iframe src="b.html" title="Варіант B"></iframe></div>
+  <div class="card"><h2><a href="c.html">C. Книга як дім</a></h2><p>Теплий, книжковий. Книга як предмет, журнальна верстка, зміст як у друкованій книзі.</p><iframe src="c.html" title="Варіант C"></iframe></div>
+</div>
+</body>
+</html>

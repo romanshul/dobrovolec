@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доброволець. Спогади про сина — Володимир Дев’ян</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Direction B: "Monumentalna tysha" — stone and paper, engraved plaque */
+  :root {
+    --stone: #DCD9D2;
+    --stone-light: #E7E5E0;
+    --granite: #26282A;
+    --slate: #4D4F52;
+    --blue: #2F4A6D;
+    --gold: #D9B44A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--stone);
+    color: var(--granite);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  /* Engraved type: light edge below, dark edge above */
+  .engraved {
+    font-family: "Forum", serif;
+    font-weight: 400;
+    color: #3A3C3E;
+    text-shadow: 0 1px 0 rgba(255,255,255,.55), 0 -1px 0 rgba(0,0,0,.18);
+  }
+
+  .plaque {
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: clamp(2rem, 6vh, 4rem) 1.25rem;
+  }
+  .frame {
+    padding: clamp(.6rem, 1.4vw, 1rem);
+    background: var(--stone-light);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 2px 6px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.6);
+    width: min(78vw, 22rem);
+  }
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+  .plaque .name {
+    margin: 2.2rem 0 0;
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .plaque .dates { margin: .9rem 0 0; font-size: 1.05rem; color: var(--slate); letter-spacing: .04em; }
+  .ribbon { display: flex; width: 7rem; height: 3px; margin: 1.8rem auto; }
+  .ribbon span { flex: 1; }
+  .ribbon span:first-child { background: var(--blue); }
+  .ribbon span:last-child { background: var(--gold); }
+  .plaque .book { margin: 0; font-size: 1.15rem; max-width: 30rem; }
+  .plaque .book em { font-style: normal; font-family: "Forum", serif; font-size: 1.5rem; letter-spacing: .06em; display: block; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2rem; }
+  .btn {
+    display: inline-block; padding: .85rem 1.6rem;
+    font: 600 1rem/1.2 "Source Serif 4", serif; text-decoration: none;
+    border: 1.5px solid var(--granite); color: var(--granite);
+  }
+  .btn-solid { background: var(--granite); color: var(--stone-light); }
+  .btn-solid:hover { background: #3A3D40; }
+  .btn-line:hover { background: var(--stone-light); }
+
+  section { padding: clamp(4rem, 10vw, 7.5rem) 1.25rem; }
+  .narrow { max-width: 34rem; margin: 0 auto; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin: 0 0 1.6rem; letter-spacing: .03em; }
+  p { margin: 0 0 1.1em; }
+
+  .sheet { background: var(--stone-light); }
+  .epitaph p { font-family: "Forum", serif; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.45; margin: 0 0 .5em; }
+  .epitaph small { display: block; margin-top: 1.2rem; font-size: .95rem; color: var(--slate); }
+
+  .chapters { list-style: none; padding: 0; margin: 0 auto; max-width: 30rem; }
+  .chapters li { padding: .9rem 0; border-top: 1px solid rgba(38,40,42,.18); }
+  .chapters li:last-child { border-bottom: 1px solid rgba(38,40,42,.18); }
+  .chapters a { text-decoration: none; display: block; }
+  .chapters a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .chapters small { display: block; color: var(--slate); font-size: .85rem; }
+
+  video { display: block; margin: 0 auto; width: min(100%, 26rem); aspect-ratio: 3 / 4; object-fit: cover; background: var(--granite); filter: grayscale(1); }
+
+  .last img { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto 2rem; filter: grayscale(1) contrast(1.05); }
+  .last p { font-style: italic; max-width: 32rem; margin: 0 auto; }
+
+  .qr { display: inline-flex; gap: 1rem; align-items: center; padding: 1rem; background: var(--stone-light); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); margin-bottom: 1.5rem; }
+  .qr img { display: block; }
+  .qr .face { width: 84px; height: 105px; object-fit: cover; filter: grayscale(1); }
+  .qr .code { width: 105px; height: 105px; image-rendering: pixelated; }
+
+  footer { padding: 2.5rem 1.25rem 3rem; font-size: .9rem; color: var(--slate); }
+</style>
+</head>
+<body>
+
+<header class="plaque">
+  <div class="frame">
+    <img src="assets/portrait-bw.jpg" alt="Володимир Дев’ян у сосновому лісі, у кепці з тризубом та бронежилеті" width="1200" height="1789">
+  </div>
+  <h1 class="name engraved">Володимир Дев’ян</h1>
+  <p class="dates">Доброволець. Загинув 15 грудня 2022 року під Бахмутом</p>
+  <div class="ribbon" aria-hidden="true"><span></span><span></span></div>
+  <p class="book"><em class="engraved">Доброволець</em>Спогади батька про сина</p>
+  <div class="actions">
+    <a class="btn btn-solid" href="../Доброволець_з_обкладинкою.pdf">Читати книгу онлайн</a>
+    <a class="btn btn-line" href="../Доброволець_з_обкладинкою.pdf" download>Завантажити PDF, 17 МБ</a>
+  </div>
+</header>
+
+<main>
+  <section class="sheet">
+    <div class="narrow">
+      <h2 class="engraved">Про книгу</h2>
+      <p>Це вистраждана кожним словом розповідь Батька про Сина, зібрана із коротких розмов, повідомлень, свідчень побратимів та власних спогадів, від початку шляху на війну до його героїчного завершення.</p>
+      <p>Шлях Добровольця Володимира Дев’яна з мальовничого села Голубиного, що на Свалявщині.</p>
+    </div>
+  </section>
+
+  <section class="epitaph">
+    <div class="narrow">
+      <p>Герої – ті, хто захищає нашу країну.</p>
+      <p>Герої – ті, хто чекає на повернення Героїв.</p>
+      <p>Герої – ті, хто навіки попрощався з героями.</p>
+      <small>Наталія Петерварі, передмова до книги</small>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2 class="engraved">Зміст</h2>
+    <ul class="chapters">
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=10">Важка дорога до ЗСУ<small>с. 9</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=17">Перші кроки до мети<small>с. 16</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=18">Навчальний центр<small>с. 17</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=28">Дорога на фронт<small>с. 27</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=41">Звільнення Правобережної Херсонщини<small>с. 40</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=103">Остання позиція. Бахмут<small>с. 102</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=157">Застиглі миті життя<small>с. 156</small></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=161">Навічно з нами<small>с. 160</small></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="engraved">Фільм пам’яті</h2>
+    <video controls preload="none" poster="assets/poster.jpg">
+      <source src="../Доброволець.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section class="sheet last">
+    <img src="assets/cemetery-bw.jpg" alt="Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища з українськими прапорами" width="1200" height="1789" loading="lazy">
+    <p>«Наш син говорив, що йде заради нас усіх».</p>
+  </section>
+
+  <section>
+    <div class="qr">
+      <img class="face" src="assets/portrait-bw.jpg" alt="" width="84" height="105">
+      <img class="code" src="assets/qr.png" alt="QR-код цієї сторінки" width="105" height="105">
+    </div>
+    <p class="narrow">Наведіть камеру телефона на код, щоб відкрити цю сторінку.</p>
+  </section>
+</main>
+
+<footer>
+  Володимир Дев’ян. Доброволець. Спогади про сина. Ужгород: ФОП Ребрик А. І., 2024.<br>ISBN 978-617-8390-39-6
+</footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доброволець. Спогади про сина — Володимир Дев’ян</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  /* Direction A: "Karpatska khvoia" — documentary-natural, grown from the cover photo */
+  :root {
+    --pine: #1F2A24;
+    --moss: #4A5A48;
+    --bark: #6B5A4A;
+    --paper: #EDF0EA;
+    --mist: #DDE2D9;
+    --wheat: #C9A54A;
+    --measure: 36rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--pine);
+    font-family: "Literata", Georgia, serif;
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.65;
+    font-optical-sizing: auto;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--wheat); outline-offset: 3px; }
+
+  /* Hero: full-bleed portrait, name set over the forest floor */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    color: var(--paper);
+    background: var(--pine);
+    overflow: hidden;
+  }
+  .hero-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 20%;
+    z-index: 0;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(31,42,36,0) 35%, rgba(31,42,36,.55) 62%, rgba(31,42,36,.96) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 0 clamp(1.25rem, 6vw, 6rem) clamp(2.5rem, 7vh, 5rem);
+    max-width: 70rem;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(3.4rem, 11vw, 9.5rem);
+    line-height: .92;
+    letter-spacing: -.02em;
+  }
+  .hero .who {
+    margin: 1.4rem 0 0;
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.5;
+    color: #E3E7DF;
+  }
+  .hero .who strong { font-weight: 600; color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-block;
+    padding: .85rem 1.4rem;
+    font: 500 1rem/1.2 "Literata", serif;
+    text-decoration: none;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+  }
+  .btn-solid { background: var(--wheat); border-color: var(--wheat); color: var(--pine); }
+  .btn-solid:hover { background: #D8B65E; }
+  .btn-ghost:hover { background: rgba(237,240,234,.1); }
+
+  section { padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 6vw, 6rem); }
+  .col { max-width: var(--measure); }
+  h2 {
+    font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin: 0 0 1.5rem;
+  }
+  p { margin: 0 0 1.1em; }
+
+  .about { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 18rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .about figure { margin: .5rem 0 0; }
+  .about img { width: 100%; height: auto; display: block; box-shadow: 0 1px 0 var(--mist), 0 24px 40px -24px rgba(31,42,36,.45); }
+  .about figcaption { font-size: .85rem; color: var(--moss); margin-top: .8rem; line-height: 1.45; }
+
+  /* Son's own words on the dark band */
+  .voice { background: var(--pine); color: var(--paper); }
+  .voice blockquote { margin: 0; max-width: 46rem; }
+  .voice blockquote p {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .voice cite { display: block; margin-top: 1.5rem; font-style: normal; font-size: 1rem; color: #AFC0A9; }
+
+  /* The trail: chapters of the book as the path he walked */
+  .trail ol { list-style: none; margin: 2.5rem 0 0; padding: 0; position: relative; max-width: 40rem; }
+  .trail ol::before {
+    content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .6rem;
+    border-left: 2px dashed var(--wheat);
+  }
+  .trail li { position: relative; padding: 0 0 1.6rem 2.6rem; }
+  .trail li::before {
+    content: ""; position: absolute; left: 0; top: .55rem;
+    width: 1rem; height: 1rem; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--moss);
+  }
+  .trail li.end::before { background: var(--pine); border-color: var(--pine); }
+  .trail a { text-decoration: none; display: block; }
+  .trail a:hover .t { text-decoration: underline; text-decoration-color: var(--wheat); text-underline-offset: 4px; }
+  .trail .t { font-size: 1.3rem; line-height: 1.35; }
+  .trail .p { display: block; font-size: .9rem; color: var(--bark); }
+
+  .film { background: var(--mist); }
+  .film-grid { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  video { width: 100%; max-width: 30rem; aspect-ratio: 3 / 4; object-fit: cover; background: var(--pine); display: block; }
+
+  .read .meta { color: var(--moss); font-size: 1rem; }
+  .read .actions .btn-ghost { color: var(--pine); }
+  .read .actions .btn-ghost:hover { background: var(--mist); }
+
+  /* Closing: back-cover photo with the grandson's words */
+  .after {
+    position: relative; color: var(--paper);
+    min-height: 90svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end;
+    background: var(--pine) url("assets/cemetery.jpg") center 60% / cover no-repeat;
+  }
+  .after::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,42,36,.1) 30%, rgba(31,42,36,.92)); }
+  .after > div { position: relative; max-width: 40rem; }
+  .after p { font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 300; line-height: 1.4; }
+  .after small { font-size: .95rem; color: #C8D2C3; }
+
+  .qr { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; max-width: 44rem; }
+  .qr-card { display: flex; gap: 1rem; align-items: center; background: #fff; padding: 1rem; border: 1px solid var(--mist); }
+  .qr-card img.face { width: 88px; height: 112px; object-fit: cover; }
+  .qr-card img.code { width: 112px; height: 112px; image-rendering: pixelated; }
+
+  footer { padding: 2.5rem clamp(1.25rem, 6vw, 6rem); font-size: .9rem; color: var(--moss); border-top: 1px solid var(--mist); }
+
+  /* Wide screens: photo on the right, words on the pine field to the left */
+  @media (min-width: 900px) {
+    .hero-photo { left: auto; width: 60%; object-position: center 25%; }
+    .hero::before { background: linear-gradient(90deg, var(--pine) 40%, rgba(31,42,36,.85) 46%, rgba(31,42,36,0) 62%); }
+    .hero { align-items: center; }
+    .hero-inner { max-width: 44rem; padding-bottom: 0; }
+    .hero h1 { font-size: clamp(3.6rem, 5.6vw, 6.4rem); }
+  }
+  @media (max-width: 760px) {
+    .about, .film-grid, .qr { grid-template-columns: 1fr; }
+    .about figure { max-width: 16rem; }
+    body { font-size: 1.125rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-photo" src="assets/portrait.jpg" alt="Володимир Дев’ян у сосновому лісі, у кепці з тризубом, зі зброєю" width="1400" height="2087">
+  <div class="hero-inner">
+    <h1>Доброво&shy;лець</h1>
+    <p class="who"><strong>Володимир Дев’ян</strong>, доброволець 128-ї бригади із села Голубине на Свалявщині. Загинув 15 грудня 2022 року під Бахмутом, прикриваючи відхід побратимів. Цю книгу про нього написав його батько.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#read">Читати книгу</a>
+      <a class="btn btn-ghost" href="#film">Дивитися відео</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="col">
+      <h2>Розповідь батька про сина</h2>
+      <p>«Доброволець» зібраний із коротких розмов, повідомлень, свідчень побратимів і власних спогадів батька: від початку шляху на війну до його героїчного завершення.</p>
+      <p>Кожна сторінка розкриває правду про війну, її будні, перемоги й поразки, про щоденний героїзм наших воїнів на межі людських можливостей.</p>
+      <p>Книга написана для широкого кола читачів, юних патріотів, захисників та їхніх родин, щоб пам’ятали, шанували, брали за приклад.</p>
+    </div>
+    <figure>
+      <img src="assets/cover.jpg" alt="Обкладинка книги «Доброволець»: Володимир Дев’ян у шоломі та бронежилеті в сосновому лісі" width="900" height="1273">
+      <figcaption>Володимир Дев’ян. Доброволець. Спогади про сина. Ужгород, 2024. Передмова Наталії Петерварі.</figcaption>
+    </figure>
+  </section>
+
+  <section class="voice">
+    <blockquote>
+      <p>«Невже ті звірі й сюди можуть прийти і мої діти теж побачать весь оцей жах?»</p>
+      <cite>Володимир, про те, чому пішов на війну</cite>
+    </blockquote>
+  </section>
+
+  <section class="trail">
+    <h2>Його дорога</h2>
+    <p class="col">Розділи книги йдуть слідом за ним: від першої спроби потрапити до війська до останньої позиції. Натисніть розділ, щоб відкрити його.</p>
+    <ol>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=10"><span class="t">Важка дорога до ЗСУ</span><span class="p">сторінка 9</span></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=17"><span class="t">Перші кроки до мети</span><span class="p">сторінка 16</span></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=18"><span class="t">Навчальний центр</span><span class="p">сторінка 17</span></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=28"><span class="t">Дорога на фронт</span><span class="p">сторінка 27</span></a></li>
+      <li><a href="../Доброволець_з_обкладинкою.pdf#page=41"><span class="t">Звільнення Правобережної Херсонщини</span><span class="p">сторінка 40</span></a></li>
+      <li class="end"><a href="../Доброволець_з_обкладинкою.pdf#page=103"><span class="t">Остання позиція. Бахмут</span><span class="p">сторінка 102</span></a></li>
+    </ol>
+  </section>
+
+  <section class="film" id="film">
+    <div class="film-grid">
+      <video controls preload="none" poster="assets/poster.jpg">
+        <source src="../Доброволець.mp4" type="video/mp4">
+      </video>
+      <div class="col">
+        <h2>Фільм пам’яті</h2>
+        <p>Фотографії Володимира від юності до фронту. Шість хвилин.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="read" id="read">
+    <div class="col">
+      <h2>Прочитати книгу</h2>
+      <p>Книга доступна повністю й безкоштовно. Її можна читати просто в браузері або завантажити на телефон чи комп’ютер.</p>
+      <p class="meta">PDF, 174 сторінки, 17 МБ</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="../Доброволець_з_обкладинкою.pdf">Читати онлайн</a>
+        <a class="btn btn-ghost" href="../Доброволець_з_обкладинкою.pdf" download>Завантажити PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="after">
+    <div>
+      <p>«Маленький Вовчик думає, що там, на небі, замість місяця татко світить, і страшенно радіє, коли бачить, що світить місяць».</p>
+      <small>З розділу «Навічно з нами»</small>
+    </div>
+  </section>
+
+  <section>
+    <div class="qr">
+      <div class="qr-card">
+        <img class="face" src="assets/portrait.jpg" alt="" width="88" height="112">
+        <img class="code" src="assets/qr.png" alt="QR-код цієї сторінки" width="112" height="112">
+      </div>
+      <div>
+        <h2>Поділитися</h2>
+        <p>Наведіть камеру телефона на код, щоб відкрити цю сторінку. Код можна роздрукувати й покласти в книгу.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Володимир Дев’ян. Доброволець. Спогади про сина. Ужгород: ФОП Ребрик А. І., 2024. ISBN 978-617-8390-39-6.
+</footer>
+</body>
+</html>
