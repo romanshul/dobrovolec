@@ -24,18 +24,22 @@ To hold something back until the family agrees, add `published: false` to a voic
 ## Run locally in Docker
 
 ```bash
-docker compose up -d --build   # http://127.0.0.1:8081
+docker compose up -d --build   # http://127.0.0.1:8081 (local testing only)
 ```
 
-## Deploy
+## Deploy (shared stack on the server)
+
+On the server the site is the `fatherson` service of the parent `docker-compose.yml`, behind the shared edge Nginx that handles HTTPS. The ready-made pieces are in `deploy/`:
+
+- `compose-snippet.yml`: the service, plus the lines to add to the edge `nginx` service.
+- `edge/fatherson.com.ua.http.conf`: port 80, for the Let's Encrypt check and the redirect to HTTPS.
+- `edge/fatherson.com.ua.conf`: HTTPS. Mount it only after the certificate exists.
 
 ```bash
-DEPLOY_HOST=user@server DEPLOY_DIR=/srv/fatherson ./deploy.sh
+DEPLOY_HOST=user@server STACK_DIR=/path/to/stack ./deploy.sh
 ```
 
-`deploy.sh` runs the tests and build, copies the sources with `rsync`, then rebuilds the container on the server.
-
-The container listens on `127.0.0.1:8081`. The server's reverse proxy terminates HTTPS for `fatherson.com.ua` and forwards requests to it.
+This rebuilds only `fatherson`; the other sites keep running.
 
 ## Permanent links
 

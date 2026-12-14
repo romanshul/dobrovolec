@@ -1,0 +1,20 @@
+# Add to the server's parent docker-compose.yml (next to `web` and `tile`).
+
+services:
+  fatherson:
+    build: ./fatherson
+    container_name: fatherson-web
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  nginx:
+    volumes:
+      # Step 1 — before the certificate (ACME challenge + redirect):
+      - ./nginx/fatherson.com.ua.http.conf:/etc/nginx/conf.d/fatherson.com.ua.http.conf:ro
+      # Step 2 — after certbot has issued /etc/letsencrypt/live/fatherson.com.ua/:
+      - ./nginx/fatherson.com.ua.conf:/etc/nginx/conf.d/fatherson.com.ua.conf:ro
+      - /etc/letsencrypt/live/fatherson.com.ua/fullchain.pem:/etc/nginx/certs/fatherson-fullchain.pem:ro
+      - /etc/letsencrypt/live/fatherson.com.ua/privkey.pem:/etc/nginx/certs/fatherson-privkey.pem:ro
+    depends_on:
+      - fatherson
