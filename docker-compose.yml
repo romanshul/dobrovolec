@@ -1,0 +1,10 @@
+services:
+  fatherson-web:
+    build: .
+    image: fatherson-web:latest
+    container_name: fatherson-web
+    restart: unless-stopped
+    # Bound to localhost: the server's existing reverse proxy terminates HTTPS and forwards here.
+    # If Traefik/nginx-proxy is used instead, replace `ports` with its network and labels.
+    ports:
+      - "127.0.0.1:8081:80"

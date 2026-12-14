@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доброволець: шлях воїна Володимира Дев’яна</title>
+<meta name="description" content="Історія добровольця Володимира Дев’яна із Голубиного на Свалявщині, розказана його батьком. Книга «Доброволець. Спогади про сина»: читати онлайн і завантажити.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Courier+Prime&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Variant G: "Arkhivna sprava" — documentary file: ink blue and sepia on paper, hairline sheets */
+:root {
+  --ink: #1F3550;
+  --ink-2: #2C4A6B;
+  --text: #24292D;
+  --sepia: #7A5638;
+  --stamp: #A3342B;
+  --rule: #CDBF9E;
+  --sheet: rgba(251,248,240,.82);
+}
+body { color: var(--text); font-family: "Source Serif 4", Georgia, serif; }
+h1, h2, h3 { font-family: "Spectral", Georgia, serif; font-weight: 700; color: var(--ink); }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.1; margin: 0 0 1.6rem; max-width: 24ch; }
+h2 .accent { display: block; color: var(--sepia); font-weight: 600; font-style: italic; }
+h3 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 .5rem; }
+mark { background: rgba(44,74,107,.12); color: inherit; padding: 0 .1em; }
+mark.yellow { background: rgba(122,86,56,.16); }
+.mono { font-family: "Courier Prime", monospace; }
+
+/* Top navigation */
+.topnav { position: sticky; top: 0; z-index: 20; background: rgba(242,236,220,.94); border-bottom: 1px solid var(--rule); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: 1rem; }
+.brand { font-family: "Spectral", serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+.topnav nav { display: flex; gap: 1.6rem; font-size: 1rem; }
+.topnav nav a { text-decoration: none; padding: .25rem 0; }
+.topnav nav a:hover { color: var(--ink-2); text-decoration: underline; text-underline-offset: 5px; }
+.topnav nav a[aria-current] { color: var(--stamp); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.menu-btn { display: none; font: inherit; background: none; border: 1px solid var(--ink); padding: .4rem .8rem; }
+
+/* Side chapter index on wide screens */
+.index { display: none; }
+@media (min-width: 1280px) {
+  .index { display: flex; flex-direction: column; position: fixed; left: 1.5rem; top: calc(var(--nav-h) + 2rem); width: 11rem; gap: .15rem; font-size: .9rem; z-index: 10; }
+  .index a { text-decoration: none; padding: .3rem .5rem; border-left: 2px solid var(--rule); color: #4D5459; }
+  .index a span { font-family: "Courier Prime", monospace; color: var(--sepia); margin-right: .5rem; }
+  .index a:hover { border-left-color: var(--ink-2); color: var(--ink); }
+  .index a[aria-current] { border-left-color: var(--stamp); color: var(--ink); font-weight: 600; }
+  main, .foot, .topnav { padding-left: 11rem; }
+}
+
+.btn { display: inline-block; padding: .8rem 1.3rem; font: 600 1rem/1.2 "Source Serif 4", serif; text-decoration: none; border: 1.5px solid var(--ink); }
+.btn-solid { background: var(--ink); color: #F5F0E3; }
+.btn-solid:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn-line { color: var(--ink); }
+.btn-line:hover { background: var(--sheet); }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* Hero: a file sheet with a clipped photo and a stamp */
+.hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+.sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(1.5rem, 4vw, 3rem); position: relative; }
+.clip { margin: 0; position: relative; border: 1px solid var(--rule); padding: .5rem; background: #fff; }
+.clip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.clip::before { content: ""; position: absolute; top: -18px; left: 2.2rem; width: 18px; height: 54px; border: 3px solid #8C9196; border-radius: 9px; border-bottom-color: transparent; }
+.stamp { display: inline-block; font-family: "Courier Prime", monospace; color: var(--stamp); border: 2px solid var(--stamp); padding: .25rem .8rem; transform: rotate(-4deg); margin: 0 0 1.2rem; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: 1.05; margin: 0 0 1.4rem; }
+.facts { margin: 0 0 1.4rem; display: grid; gap: .35rem; font-size: 1rem; }
+.facts div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; border-bottom: 1px dotted var(--rule); padding-bottom: .35rem; }
+.facts dt { font-family: "Courier Prime", monospace; color: var(--sepia); }
+.facts dd { margin: 0; }
+.lead { font-size: 1.15rem; margin: 0 0 1.8rem; }
+
+/* Load sequence: sheet slides up, stamp lands, facts type in line by line */
+.js .sheet { opacity: 0; transform: translateY(24px); animation: up .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.js .stamp { opacity: 0; transform: rotate(-4deg) scale(1.6); animation: stamp .45s cubic-bezier(.3,1.6,.5,1) .9s forwards; }
+.js .facts div { opacity: 0; animation: fade .5s ease forwards; }
+.js .facts div:nth-child(1) { animation-delay: 1.1s; }
+.js .facts div:nth-child(2) { animation-delay: 1.3s; }
+.js .facts div:nth-child(3) { animation-delay: 1.5s; }
+@keyframes up { to { opacity: 1; transform: none; } }
+@keyframes stamp { to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes fade { to { opacity: 1; } }
+
+/* Chapters: headings get a pen-stroke underline when they come into view */
+section.chapter { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+section.chapter > .wrap { background: var(--sheet); border: 1px solid var(--rule); padding-top: clamp(1.8rem, 4vw, 3rem); padding-bottom: clamp(1.8rem, 4vw, 3rem); }
+section.chapter h2 { background: linear-gradient(var(--stamp), var(--stamp)) 0 100% / 0 2px no-repeat; padding-bottom: .3rem; display: inline-block; }
+section.chapter h2 .accent { display: block; }
+.js [data-reveal] h2 { transition: background-size 1.1s cubic-bezier(.6,0,.2,1) .2s; }
+.js [data-reveal].in h2, html:not(.js) section.chapter h2 { background-size: 100% 2px; }
+.js [data-reveal] > .wrap { opacity: 0; transition: opacity .7s ease; }
+.js [data-reveal].in > .wrap { opacity: 1; }
+.num { font-family: "Courier Prime", monospace; color: var(--sepia); margin-bottom: .8rem; font-size: 1rem; }
+.num b { font-weight: 400; margin-right: .4rem; }
+.num b::before { content: "Розділ "; }
+.num b::after { content: "."; }
+
+.polaroid { margin: 0; border: 1px solid var(--rule); padding: .5rem; background: #fff; position: relative; }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.split .polaroid { max-width: 20rem; }
+.split .polaroid::before { content: ""; position: absolute; top: -16px; left: 1.6rem; width: 16px; height: 48px; border: 3px solid #8C9196; border-radius: 8px; border-bottom-color: transparent; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+.card { border-top: 3px double var(--rule); padding-top: 1rem; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.6rem; }
+.note { border: 1px solid var(--rule); padding: 1rem 1.1rem; background: #fff; }
+.note .tab { display: block; font-family: "Courier Prime", monospace; color: var(--sepia); margin-bottom: .4rem; }
+.note .tab.slate { color: var(--ink); }
+
+.flow { list-style: none; padding: 0; margin: 0 0 2.4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+.flow li { border: 1px solid var(--rule); background: #fff; padding: 1rem; }
+.flow .head { font-family: "Courier Prime", monospace; color: var(--stamp); margin-bottom: .4rem; }
+.flow .body { font-size: 1.02rem; }
+
+.bigquote { font-family: "Spectral", serif; font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.4; max-width: 46rem; margin: 0; color: var(--ink); }
+.bigquote mark { background: none; }
+.letter { margin-top: 2rem; font-style: italic; color: var(--sepia); max-width: 44rem; }
+
+.route { list-style: none; margin: 2rem 0; padding: 0; display: flex; justify-content: space-between; position: relative; font-size: 1rem; }
+.route::before { content: ""; position: absolute; left: .5rem; right: .5rem; top: .5rem; border-top: 2px dashed var(--stamp); }
+.route li { position: relative; display: flex; flex-direction: column; gap: .5rem; align-items: center; text-align: center; font-family: "Courier Prime", monospace; }
+.route li::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 2px solid var(--stamp); }
+.route li.home::before { background: var(--stamp); }
+.aside { border-left: 2px solid var(--ink-2); padding-left: 1.2rem; }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.steps li { border: 1px solid var(--rule); background: #fff; padding: 1rem 1.2rem; }
+.steps li.lit { border-color: var(--ink-2); border-width: 1px 1px 1px 4px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 1.02rem; min-width: 38rem; background: #fff; }
+th { text-align: left; font: 400 1rem "Courier Prime", monospace; color: var(--ink); padding: .7rem .9rem; border: 1px solid var(--rule); background: rgba(31,53,80,.06); }
+td { padding: .8rem .9rem; border: 1px solid var(--rule); vertical-align: top; }
+td:first-child { font-weight: 600; width: 22%; }
+tfoot td { font-style: italic; }
+
+.hard { list-style: none; padding: 0; margin: 0 0 1.6rem; }
+.hard li { padding: .7rem 0; border-bottom: 1px dotted var(--rule); }
+
+.timeline { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+.timeline li { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.timeline li:last-child { border-top-color: var(--stamp); }
+.timeline .when { display: block; font-family: "Courier Prime", monospace; color: var(--ink); margin-bottom: .5rem; }
+.timeline li:last-child .when { color: var(--stamp); }
+.timeline .dot { display: none; }
+.promise { font-family: "Spectral", serif; font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 2.5rem 0 0; color: var(--ink); }
+
+.voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.6rem; }
+.voice { background: #fff; border: 1px solid var(--rule); padding: 1.3rem 1.4rem; }
+.voice blockquote { margin: 0; font-size: 1.08rem; }
+.voice cite { display: block; margin-top: .9rem; font-style: normal; font-family: "Courier Prime", monospace; color: var(--sepia); }
+
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.pillar { border-top: 3px double var(--ink); padding-top: .9rem; font-size: 1.02rem; }
+
+/* Archive: tabbed photos, videos, awards */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); margin-bottom: 1.6rem; }
+.tabs button { font: 400 1.05rem "Courier Prime", monospace; background: none; border: 1px solid transparent; border-bottom: 0; padding: .6rem 1.2rem; cursor: pointer; color: var(--text); margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { background: #fff; border-color: var(--rule); color: var(--stamp); }
+.grid { display: grid; gap: 1rem; }
+.grid.photos { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.grid.videos { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.tile { position: relative; display: block; width: 100%; padding: .4rem; margin: 0; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; color: inherit; text-align: left; }
+.tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.tile.video.vertical img { aspect-ratio: 9 / 16; }
+.tile .play { position: absolute; left: 50%; top: 45%; width: 3rem; height: 3rem; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(31,53,80,.8); }
+.tile .play::after { content: ""; position: absolute; left: 1.15rem; top: .9rem; border-left: .95rem solid #fff; border-top: .6rem solid transparent; border-bottom: .6rem solid transparent; }
+.tile .cap { display: block; padding: .5rem .2rem .1rem; font-size: .9rem; }
+.awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.6rem; }
+.award { margin: 0; }
+.award img { aspect-ratio: 3 / 4; }
+.award figcaption { font-size: .95rem; padding-top: .6rem; }
+.award figcaption b { display: block; font-family: "Spectral", serif; color: var(--ink); }
+.award .state { display: inline-block; margin: .3rem 0; font-family: "Courier Prime", monospace; color: var(--stamp); border: 1.5px solid var(--stamp); padding: 0 .4rem; transform: rotate(-2deg); }
+.award figcaption span:last-child { display: block; }
+
+/* Book */
+.memory > .wrap { background: var(--sheet); }
+.book { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.book .polaroid { max-width: 20rem; }
+.book .polaroid img { aspect-ratio: 900 / 1273; }
+.callout { border: 1px solid var(--rule); background: #fff; padding: 1rem 1.2rem; }
+.meta { font-family: "Courier Prime", monospace; color: var(--sepia); font-size: .95rem; }
+.qr { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
+.qr .pair { display: flex; gap: .6rem; padding: .6rem; border: 1px solid var(--rule); background: #fff; }
+.qr .pair img { display: block; height: 100px; }
+.qr .face { width: 80px; object-fit: cover; }
+.qr .code { width: 100px; image-rendering: pixelated; }
+.qr p { max-width: 24rem; margin: 0; font-size: 1rem; }
+.foot { padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); font-size: .95rem; color: var(--sepia); }
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-block; }
+  .topnav nav { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; background: #F2ECDC; border-bottom: 1px solid var(--rule); padding: .5rem 1.25rem 1rem; }
+  .menu-open .topnav nav { display: flex; }
+  .topnav nav a { padding: .7rem 0; border-bottom: 1px dotted var(--rule); }
+  .sheet, .book { grid-template-columns: 1fr; }
+  .clip { max-width: 19rem; }
+  .flow, .timeline { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .facts div { grid-template-columns: 6rem 1fr; }
+  .route { flex-direction: column; gap: .9rem; }
+  .route::before { left: .5rem; right: auto; top: .5rem; bottom: .5rem; border-top: 0; border-left: 2px dashed var(--stamp); }
+  .route li { flex-direction: row; text-align: left; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="topnav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Доброволець</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-g">Меню</button>
+    <nav id="nav-g" aria-label="Головне меню" data-spy>
+      <a href="#c1">Історія</a><a href="#voices">Побратими</a><a href="#archive">Архів</a><a href="#book">Книга</a>
+    </nav>
+  </div>
+</header>
+<nav class="index" aria-label="Розділи історії" data-spy><a href="#c1"><span>1</span>Мирне життя</a><a href="#c2"><span>2</span>Рішення</a><a href="#c3"><span>3</span>Навчання</a><a href="#c4"><span>4</span>Дорога на схід</a><a href="#c5"><span>5</span>Любимівка</a><a href="#c6"><span>6</span>Херсонщина</a><a href="#c7"><span>7</span>Відпустка</a><a href="#c8"><span>8</span>Дві війни</a><a href="#c9"><span>9</span>Бахмут</a><a href="#c10"><span>10</span>Грудень 2022</a></nav>
+<main id="main">
+<section class="hero wrap" id="top">
+  <div class="sheet">
+    <figure class="clip"><img src="assets/portrait.jpg" alt="Володимир Дев’ян у сосновому лісі, у кепці з тризубом і з автоматом" width="1400" height="2087"></figure>
+    <div class="hero-text">
+      <p class="stamp">Пам’ятаємо</p>
+      <h1>Доброволець: шлях воїна Володимира Дев’яна</h1>
+      <dl class="facts">
+        <div><dt>Звідки</dt><dd>Голубине, Свалявщина, Закарпаття</dd></div>
+        <div><dt>Підрозділ</dt><dd>128 бригада</dd></div>
+        <div><dt>Загинув</dt><dd>15 грудня 2022, Бахмут</dd></div>
+      </dl>
+      <p class="lead">Від мирного будівельника до героя оборони Бахмута. Історія, розказана батьком.</p>
+      <div class="actions"><a class="btn btn-solid" href="#book">Читати книгу</a><a class="btn btn-line" href="#archive">Архів</a></div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="c1" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>1</b>Мирне життя</div>
+      <h2>Руки, що створювали майбутнє</h2>
+      <div class="cards">
+        <div class="card"><p>Володимир володів <mark>усіма будівельними професіями</mark>. Його руки від природи були білими, але завжди в мозолях та подряпинах від важкої праці без рукавиць. Найбільше у світі <mark>любив своїх дітей</mark>, Марійку та Вовчика, і мав <mark>загострене відчуття справедливості</mark>.</p></div>
+        <div class="card"><p>Успішний спортсмен, <mark>чемпіон області з кікбоксингу та боксу</mark>. Звик перемагати, але в житті ніколи не нападав першим, а <mark>лише захищав слабших</mark>.</p></div>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c2" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>2</b>24 лютого 2022</div>
+      <h2>«Хто, як не я?» <span class="accent">Рішення йти на захист</span></h2>
+      <ol class="flow">
+        <li><div class="head">24 лютого 2022</div><div class="body">Здає будівельний об’єкт і йде прямо у військкомат.</div></li>
+        <li><div class="head">Перепона</div><div class="body">Довжелезні черги. Відмовляють через відсутність бойового досвіду.</div></li>
+        <li><div class="head">Рішення</div><div class="body">Висипає на стіл перед комісаром усі свої спортивні медалі та грамоти.</div></li>
+        <li><div class="head">Результат</div><div class="body">«Нам такі потрібні! У тебе 15 хвилин на роздуми». «Мені не треба і п’яти. Все вирішено».</div></li>
+      </ol>
+      <p class="bigquote"><mark class="yellow">«Невже ті звірі й сюди можуть прийти і мої діти теж побачать весь оцей жах і ті беззаконня, що творять російські нелюди? Хтось має цьому покласти край!»</mark></p>
+    </div>
+  </section>
+<section class="chapter" id="c3" data-reveal>
+    <div class="wrap split">
+      <div class="text">
+        <div class="num"><b>3</b>Навчальний центр</div>
+        <h2>Від цивільного до воїна: <span class="accent">піт, що береже кров</span></h2>
+        <div class="notes">
+          <div class="note"><span class="tab slate">Броня</span><p><mark>Бронежилет вагою 18,5 кг</mark> і каска. «Мов черепаха у панцирі під пекучим сонцем».</p></div>
+          <div class="note"><span class="tab">Витривалість</span><p><mark>Марш-кидки на 15 км</mark> у гори Карпат у повному спорядженні. Піт заливає очі.</p></div>
+          <div class="note"><span class="tab slate">Навички</span><p>Тактична медицина, мінна безпека, <mark>нічні чергування</mark>: успішне затримання умовної ДРГ голіруч.</p></div>
+        </div>
+        <p class="letter">«Ти народився воїном… слухай свій внутрішній голос, він тобі підкаже, як поступити правильно». Із листа батька.</p>
+      </div>
+      <figure class="polaroid">
+        <img src="assets/photos/m131.jpg" alt="Володимир у каскі та бронежилеті цілиться з автомата на полігоні" width="480" height="654" loading="lazy">
+      </figure>
+    </div>
+  </section>
+<section class="chapter" id="c4" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>4</b>Дорога на схід</div>
+      <h2>Останній погляд <span class="accent">на рідні гори</span></h2>
+      <ol class="route" aria-label="Маршрут колони">
+        <li>Мукачево</li>
+        <li class="home">Свалява, повз Голубине</li>
+        <li>Львів</li>
+        <li>Житомирщина</li>
+        <li>Схід</li>
+      </ol>
+      <div class="split">
+        <div class="text">
+          <p class="aside">Колона вантажівок повільно долає перевал. Володимир проїжджає повз рідне село Голубине. У кінці вулиці видно батьківську хату.</p>
+          <p class="aside"><mark>Бажання вистрибнути з машини хоч на хвилину, щоб обійняти дітей, переборюється залізною дисципліною.</mark> Наказ командира і обов’язок перед побратимами вищі за емоції. Непомітно змахнута зрадлива сльоза, і тверде рішення їхати вперед.</p>
+        </div>
+        <figure class="polaroid">
+          <img src="assets/photos/m095.jpg" alt="Володимир у сонцезахисних окулярах і кепці за кермом автомобіля" width="480" height="656" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c5" data-reveal>
+    <div class="wrap split rev">
+      <figure class="polaroid">
+        <img src="assets/photos/m041.jpg" alt="Володимир у бронежилеті та окулярах з автоматом на сільській вулиці" width="480" height="652" loading="lazy">
+      </figure>
+      <div class="text">
+        <div class="num"><b>5</b>Херсонщина</div>
+        <h2>Село Любимівка <span class="accent">та ціна лідерства</span></h2>
+        <ol class="steps">
+          <li><h3>Засідка</h3>Нічний наступ. Колона потрапляє під нищівний артилерійський обстріл елітних підрозділів РФ. Сум’яття, втрати, відсутність зв’язку.</li>
+          <li class="lit"><h3>Лідерство</h3>Згадавши слова батька, <mark class="yellow">«Слухай внутрішній голос»</mark>, Володимир бере командування розгубленим взводом на себе. Виводить 12 побратимів з-під прямого вогню у безпечне місце.</li>
+          <li><h3>Перемога</h3>Організувавши розвідку позицій, хлопці стрімко контратакують. Ворог у паніці тікає, кричачи, що проти них ідуть «безсмертні». Перша велика перемога.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c6" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>6</b>Звільнення Правобережної Херсонщини</div>
+      <h2>Майстерність і подвиг: <span class="accent">сам на сам із ворогом</span></h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Зброя та інтелект</h3>
+          <p>Володимир швидко опановує новітню зброю. На симуляторі «Javelin» влучає 2 з 2 разів. Разом із розвідниками успішно влаштовує засідки на ворожу бронетехніку в херсонських степах. Його автомат носить лагідне ім’я дружини, <mark class="yellow">«Вікуся»</mark>.</p>
+        </div>
+        <div class="card">
+          <h3>Героїчне прикриття</h3>
+          <p>Під час розвідки група виявляє понад 20 елітних ворожих десантників. Володимир наказує командиру відходити, а сам залишається з кулеметом. <mark>Він один стримує ворога</mark>, несе на собі важкий кулемет 2 км і неушкодженим виходить мінним полем до своїх.</p>
+        </div>
+        <div class="card">
+          <h3>Заради чого ми тут</h3>
+          <p>Села, перетворені на решето від куль. Місцеві жителі зі сльозами падають на коліна перед українськими військовими. Шістнадцятирічна дівчина, яку пів року ховали від росіян під картоплею в темному льоху, <mark>вперше виходить на свіже повітря і бачить сонце</mark>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c7" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>7</b>Ужгород</div>
+      <h2>Єдина відпустка <span class="accent">та материнська молитва</span></h2>
+      <div class="notes">
+        <div class="note"><span class="tab">Виборена зустріч</span><p>Після звільнення Херсонщини, короткий день відпустки в Ужгороді.</p></div>
+        <div class="note"><span class="tab">Віра</span><p>Дорогою додому Володимир просить зупинити авто біля статуї Діви Марії на своїй вулиці. Він падає на коліна прямо на дорозі, дякуючи за те, що жодна куля його не зачепила.</p></div>
+        <div class="note"><span class="tab slate">Обійми</span><p>Кілька годин ігор із дітьми, Марійкою та Вовчиком. В очах вселенська втома, але безмежна любов.</p></div>
+        <div class="note"><span class="tab slate">Рішення</span><p><mark class="yellow">Тієї ж ночі терміновий виклик. Попри вмовляння рідних узяти лікарняний, він збирає речі: «Як я можу підвести побратимів? Я обіцяв бути там».</mark></p></div>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c8" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>8</b>Херсонщина і Бахмут</div>
+      <h2>Дві різні війни</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Херсонщина, південь</th><th scope="col">Бахмут, схід, грудень</th></tr></thead>
+          <tbody>
+            <tr><td>Характер боїв</td><td>Маневрені бої, зачистка лісопосадок, засідки на техніку.</td><td>Статична оборона окопів, бої за кожен метр промерзлої землі.</td></tr>
+            <tr><td>Тактика ворога</td><td>Елітні війська, які відступають під тиском тактики ЗСУ.</td><td>«Живі хвилі» найманців, які йдуть по тілах своїх же солдатів.</td></tr>
+            <tr><td>Умови</td><td>Осінній степ, динаміка, звільнення населених пунктів.</td><td>Крижаний холод, бої по 16–18 годин на добу, безперервна артилерія.</td></tr>
+          </tbody>
+          <tfoot><tr><td>Висновок героя</td><td colspan="2"><mark class="yellow">«Там була весела прогулянка порівняно з цим пеклом на землі».</mark></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="c9" data-reveal>
+    <div class="wrap split">
+      <div class="text">
+        <div class="num"><b>9</b>Остання позиція. Бахмут</div>
+        <h2>На «нульовій» позиції: <span class="accent">межа людських можливостей</span></h2>
+        <p><b>Що таке «нуль» під Бахмутом, вісім діб безперервно:</b></p>
+        <ul class="hard">
+          <li><b>Холод.</b> Мінусова температура, промерзла земля, відсутність тепла.</li>
+          <li><b>Сон.</b> Відсутність сну, постійна напруга і готовність до штурму кожної хвилини.</li>
+          <li><b>Вода і їжа.</b> Лише кілька ковтків води на день, промити очі та змочити губи. Сухпайки їдять через силу.</li>
+          <li><b>Інтенсивність.</b> Безперервні штурми ворога, один до чотирьох, артилерійські обстріли без пауз.</li>
+        </ul>
+        <p><mark>Розуміючи несправедливість тилу, воїни залишаються непохитними: «Триматимемо оборону, скільки вистачить сил та боєкомплекту».</mark></p>
+      </div>
+      <figure class="polaroid">
+        <img src="assets/photos/m005.jpg" alt="Володимир у камуфляжній куртці усміхається, позаду туманна вулиця" width="480" height="652" loading="lazy">
+      </figure>
+    </div>
+  </section>
+<section class="chapter" id="c10" data-reveal>
+    <div class="wrap">
+      <div class="num"><b>10</b>Грудень 2022</div>
+      <h2>Брат за брата: <span class="accent">ціна втриманої позиції</span></h2>
+      <ol class="timeline">
+        <li><span class="when">10–12 грудня</span><span class="dot"></span><p>Побратими виснажені після чотирьох діб бою. Володимир добровільно, у темряві, тягнучи за мотузку ящики з боєкомплектом, повзе до них на підмогу. <mark class="yellow">«Хто, як не я!»</mark></p></li>
+        <li><span class="when">13 грудня</span><span class="dot"></span><p>З філігранною точністю Володимир відбиває штурми переважаючого ворога. Встановлює мінні розтяжки під носом у противника, щоб захистити свій фланг.</p></li>
+        <li><span class="when">15 грудня</span><span class="dot"></span><p>Танковий обстріл. Ворожий снаряд розривається прямо на позиції. Володимир до останнього веде вогонь і підносить магазини та гранати, не даючи ворогу підійти до окопу.</p></li>
+      </ol>
+      <p class="promise">Він виконав свою обіцянку: не залишив побратимів у біді.</p>
+    </div>
+  </section>
+<section class="chapter" id="voices" data-reveal>
+    <div class="wrap">
+      <h2>Слово побратимів</h2>
+      <div class="voices">
+        <div class="voice">
+          <blockquote>«Він був сильним, впевненим й хоробрим. Не один раз ходив під обстрілами в тил за боєкомплектом і їжею, допомагав завжди товаришам й дуже відповідально ставився до своїх обов’язків. <mark>Він був гідною і хороброю людиною</mark>».</blockquote>
+          <cite>Юрій Афонченков, побратим</cite>
+        </div>
+        <div class="voice">
+          <blockquote>«Він був хороший товариш і побратим, неодноразово проявляв мужність на передовій під Херсоном, брав участь разом зі мною у штурмі під Любимівкою. Прикривав мене, коли я заряджав кулемет під Бахмутом. <mark>Для мене він буде завжди героєм</mark>».</blockquote>
+          <cite>Побратим</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="chapter" id="values" data-reveal>
+    <div class="wrap">
+      <h2>Стрижень українського воїна</h2>
+      <div class="pillars">
+        <div class="pillar"><h3>Любов</h3>До Батьківщини, до родини, до кожної врятованої дитини. Це те, що змушує взяти до рук зброю замість кельми.</div>
+        <div class="pillar"><h3>Справедливість</h3>Бажання зупинити зло там, на сході, щоб воно ніколи не прийшло у рідні міста та села.</div>
+        <div class="pillar"><h3>Дружба</h3>Готовність іти в самісіньке пекло, нести на собі кулемет чи боєкомплект, щоб врятувати друзів.</div>
+        <div class="pillar"><h3>Сила волі</h3>Внутрішній голос і «якорі», якими сильні люди тримаються за свої принципи та людську гідність наперекір усьому.</div>
+      </div>
+    </div>
+  </section><section class="chapter archive" id="archive" data-reveal>
+  <div class="wrap">
+    <h2>Архів</h2>
+    <div class="tabs" role="tablist" aria-label="Архів">
+      <button type="button" role="tab" id="t-photo" aria-controls="p-photo" aria-selected="true">Фото</button>
+      <button type="button" role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1">Відео</button>
+      <button type="button" role="tab" id="t-awards" aria-controls="p-awards" aria-selected="false" tabindex="-1">Нагороди</button>
+    </div>
+    <div role="tabpanel" id="p-photo" aria-labelledby="t-photo" class="grid photos"><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/portrait.jpg" data-alt="Володимир у сосновому лісі, у кепці з тризубом і з автоматом" data-caption="Володимир у сосновому лісі, у кепці з тризубом і з автоматом"><img src="assets/portrait.jpg" alt="Володимир у сосновому лісі, у кепці з тризубом і з автоматом" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m005.jpg" data-alt="Володимир у камуфляжній куртці усміхається, позаду туманна вулиця" data-caption="Володимир у камуфляжній куртці усміхається, позаду туманна вулиця"><img src="assets/photos/m005.jpg" alt="Володимир у камуфляжній куртці усміхається, позаду туманна вулиця" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m041.jpg" data-alt="Володимир у бронежилеті та окулярах з автоматом на сільській вулиці" data-caption="Володимир у бронежилеті та окулярах з автоматом на сільській вулиці"><img src="assets/photos/m041.jpg" alt="Володимир у бронежилеті та окулярах з автоматом на сільській вулиці" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m059.jpg" data-alt="Володимир у балаклаві з автоматом, обмотаним зеленою стрічкою" data-caption="Володимир у балаклаві з автоматом, обмотаним зеленою стрічкою"><img src="assets/photos/m059.jpg" alt="Володимир у балаклаві з автоматом, обмотаним зеленою стрічкою" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m095.jpg" data-alt="Володимир у сонцезахисних окулярах за кермом автомобіля" data-caption="Володимир у сонцезахисних окулярах за кермом автомобіля"><img src="assets/photos/m095.jpg" alt="Володимир у сонцезахисних окулярах за кермом автомобіля" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m113.jpg" data-alt="Володимир у чорній футболці та окулярах, селфі" data-caption="Володимир у чорній футболці та окулярах, селфі"><img src="assets/photos/m113.jpg" alt="Володимир у чорній футболці та окулярах, селфі" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m131.jpg" data-alt="Володимир у каскі цілиться з автомата на полігоні" data-caption="Володимир у каскі цілиться з автомата на полігоні"><img src="assets/photos/m131.jpg" alt="Володимир у каскі цілиться з автомата на полігоні" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/photos/m149.jpg" data-alt="Володимир у кепці та камуфляжі в лісі" data-caption="Володимир у кепці та камуфляжі в лісі"><img src="assets/photos/m149.jpg" alt="Володимир у кепці та камуфляжі в лісі" loading="lazy"></button><button class="tile" type="button" data-lb="media" data-type="image" data-src="assets/cemetery.jpg" data-alt="Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища" data-caption="Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища"><img src="assets/cemetery.jpg" alt="Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища" loading="lazy"></button></div>
+    <div role="tabpanel" id="p-video" aria-labelledby="t-video" class="grid videos" hidden><button class="tile video vertical" type="button" data-lb="media" data-type="video" data-src="assets/media/short-bakhmut.mp4" data-poster="assets/media/short-bakhmut.jpg" data-caption="Бахмут, 128 бригада"><img src="assets/media/short-bakhmut.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Бахмут, 128 бригада</span></button><button class="tile video vertical" type="button" data-lb="media" data-type="video" data-src="assets/media/short-selfie.mp4" data-poster="assets/media/short-selfie.jpg" data-caption="Володимир"><img src="assets/media/short-selfie.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Володимир</span></button><button class="tile video vertical" type="button" data-lb="media" data-type="video" data-src="assets/media/short-field.mp4" data-poster="assets/media/short-field.jpg" data-caption="Лісосмуга"><img src="assets/media/short-field.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Лісосмуга</span></button><button class="tile video vertical" type="button" data-lb="media" data-type="video" data-src="assets/media/short-armour.mp4" data-poster="assets/media/short-armour.jpg" data-caption="Поле і техніка"><img src="assets/media/short-armour.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Поле і техніка</span></button><button class="tile video" type="button" data-lb="media" data-type="video" data-src="assets/media/film-memory.mp4" data-poster="assets/media/film-memory.jpg" data-caption="Фільм пам’яті. Фотографії Володимира від юності до фронту"><img src="assets/media/film-memory.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Фільм пам’яті. Фотографії Володимира від юності до фронту</span></button><button class="tile video" type="button" data-lb="media" data-type="video" data-src="assets/media/film-comrades.mp4" data-poster="assets/media/film-comrades.jpg" data-caption="Його війна. Фото і відео з фронту та слова побратимів"><img src="assets/media/film-comrades.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="cap">Його війна. Фото і відео з фронту та слова побратимів</span></button></div>
+    <div role="tabpanel" id="p-awards" aria-labelledby="t-awards" class="awards" hidden><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/zamuzhnist.jpg" data-alt="Орден «За мужність» III ступеня" data-caption="Орден «За мужність» III ступеня. Посмертно. Указ Президента України від 8 грудня 2023 року № 818."><img src="assets/awards/zamuzhnist.jpg" alt="Орден «За мужність» III ступеня" loading="lazy"></button><figcaption><b>Орден «За мужність» III ступеня</b><span class="state">Державна нагорода</span><span>Посмертно. Указ Президента України від 8 грудня 2023 року № 818.</span></figcaption></figure><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/narodnyi-geroi.jpg" data-alt="Орден «Народний Герой України»" data-caption="Орден «Народний Герой України». Громадська нагорода. Посмертно, 2025 рік."><img src="assets/awards/narodnyi-geroi.jpg" alt="Орден «Народний Герой України»" loading="lazy"></button><figcaption><b>Орден «Народний Герой України»</b><span>Громадська нагорода. Посмертно, 2025 рік.</span></figcaption></figure><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/khrest-geroia.jpg" data-alt="Орден «Хрест Героя»" data-caption="Орден «Хрест Героя». Громадська нагорода ВО «Ми українці». Посмертно, 2023 рік."><img src="assets/awards/khrest-geroia.jpg" alt="Орден «Хрест Героя»" loading="lazy"></button><figcaption><b>Орден «Хрест Героя»</b><span>Громадська нагорода ВО «Ми українці». Посмертно, 2023 рік.</span></figcaption></figure><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/geroi-kozatstva.jpg" data-alt="Медаль «Герой козацтва»" data-caption="Медаль «Герой козацтва». Козацька нагорода. Посмертно, 2023 рік."><img src="assets/awards/geroi-kozatstva.jpg" alt="Медаль «Герой козацтва»" loading="lazy"></button><figcaption><b>Медаль «Герой козацтва»</b><span>Козацька нагорода. Посмертно, 2023 рік.</span></figcaption></figure><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/dobrovolets.jpg" data-alt="Медаль «Доброволець»" data-caption="Медаль «Доброволець». Козацька нагорода. 14 жовтня 2022 року."><img src="assets/awards/dobrovolets.jpg" alt="Медаль «Доброволець»" loading="lazy"></button><figcaption><b>Медаль «Доброволець»</b><span>Козацька нагорода. 14 жовтня 2022 року.</span></figcaption></figure><figure class="award"><button class="tile" type="button" data-lb="awards" data-type="image" data-src="assets/awards/virnist-tradytsiiam.jpg" data-alt="«За вірність традиціям» I ступеня" data-caption="«За вірність традиціям» I ступеня. Козацька відзнака."><img src="assets/awards/virnist-tradytsiiam.jpg" alt="«За вірність традиціям» I ступеня" loading="lazy"></button><figcaption><b>«За вірність традиціям» I ступеня</b><span>Козацька відзнака.</span></figcaption></figure></div>
+  </div>
+</section>
+<section class="chapter memory" id="book" data-reveal>
+    <div class="wrap book">
+      <figure class="polaroid">
+        <img src="assets/cover.jpg" alt="Обкладинка книги «Доброволець. Спогади про сина»" width="900" height="1273" loading="lazy">
+      </figure>
+      <div>
+        <h2>Пам’ять, що живе у слові</h2>
+        <p>Ця історія стала книгою завдяки батькові, Володимиру Олексійовичу Дев’яну, який перетворив свій неосяжний біль на вічний пам’ятник сину. Володимир-молодший віддав найцінніше, щоб майбутні покоління могли жити, творити і будувати вільну Україну.</p>
+        <p class="callout"><b>Герої не вмирають, поки ми їх пам’ятаємо.</b> Знайте ціну вашої свободи. Шануйте пам’ять захисників. Будьте гідними їхнього подвигу.</p>
+        <p class="meta">«Доброволець. Спогади про сина». Ужгород, 2024. PDF, 174 сторінки, 17 МБ.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="Доброволець_з_обкладинкою.pdf">Читати онлайн</a>
+          <a class="btn btn-line" href="Доброволець_з_обкладинкою.pdf" download>Завантажити PDF</a>
+        </div>
+        <div class="qr">
+          <div class="pair">
+            <img class="face" src="assets/portrait.jpg" alt="" width="86" height="108">
+            <img class="code" src="assets/qr.png" alt="QR-код цієї сторінки" width="108" height="108">
+          </div>
+          <p>Наведіть камеру телефона на код, щоб відкрити цю сторінку. Його можна роздрукувати й вкласти в книгу.</p>
+        </div>
+      </div>
+    </div>
+  </section></main>
+<footer class="foot"><div class="wrap">Володимир Дев’ян. Доброволець. Спогади про сина. Ужгород: ФОП Ребрик А. І., 2024. ISBN 978-617-8390-39-6. Передмова Наталії Петерварі.</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

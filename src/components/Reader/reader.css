@@ -1,0 +1,21 @@
+/* Full-screen book reader */
+dialog.reader { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1D2A22; color: #F2ECDC; display: none; }
+dialog.reader[open] { display: flex; flex-direction: column; }
+dialog.reader::backdrop { background: #1D2A22; }
+.reader-bar { display: flex; align-items: center; gap: .8rem; padding: .7rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid rgba(201,162,74,.35); font-size: 1rem; }
+.reader-bar p { margin: 0; }
+.reader-title { font-family: "Oswald", sans-serif; font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reader-count { color: #E3CB8A; white-space: nowrap; }
+.reader-btn { font: inherit; color: #F2ECDC; background: none; border: 1px solid #C9A24A; border-radius: 999px; padding: .4rem .9rem; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.reader-btn:hover { background: rgba(201,162,74,.18); }
+.reader-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem clamp(.5rem, 3vw, 2rem) 3rem; }
+.reader-page { position: relative; width: min(100%, 46rem); margin: 0 auto 1rem; aspect-ratio: 419.6 / 595.4; background: #FAF8F2; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.reader-page canvas { display: block; width: 100%; height: 100%; }
+.reader-page .textLayer { position: absolute; inset: 0; }
+.reader-error { text-align: center; padding: 3rem 1rem; }
+.reader-error a { color: #E3CB8A; }
+@media (max-width: 560px) {
+  .reader-title { display: none; }
+  .reader-bar { gap: .5rem; padding: .6rem .7rem; }
+  .reader-btn { padding: .35rem .7rem; font-size: .9rem; }
+}

@@ -1,28 +1,48 @@
 <!doctype html>
 <html lang="uk">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Доброволець — три напрями дизайну</title>
-<style>
-  /* Internal comparison page for the three design directions */
-  body { margin: 0; font: 17px/1.5 Georgia, serif; background: #e9e9e6; color: #222; }
-  header { padding: 1.5rem 2rem; }
-  h1 { margin: 0; font-size: 1.5rem; font-weight: 400; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 0 2rem 2rem; }
-  .card h2 { font-size: 1.15rem; margin: 0 0 .3rem; font-weight: 600; }
-  .card p { margin: 0 0 .7rem; font-size: .95rem; color: #555; }
-  iframe { width: 100%; height: 78vh; border: 1px solid #ccc; background: #fff; }
-  a { color: inherit; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<header><h1>«Доброволець»: три напрями дизайну. Прокручуйте кожен варіант або відкрийте його на всю сторінку.</h1></header>
-<div class="grid">
-  <div class="card"><h2><a href="a.html">A. Карпатська хвоя</a></h2><p>Документальний, живий. Кольорове фото, сосновий ліс, розділи книги як його дорога.</p><iframe src="a.html" title="Варіант A"></iframe></div>
-  <div class="card"><h2><a href="b.html">B. Монументальна тиша</a></h2><p>Камінь і папір. Чорно-біле фото, як на меморіальній дошці, усе по центру.</p><iframe src="b.html" title="Варіант B"></iframe></div>
-  <div class="card"><h2><a href="c.html">C. Книга як дім</a></h2><p>Теплий, книжковий. Книга як предмет, журнальна верстка, зміст як у друкованій книзі.</p><iframe src="c.html" title="Варіант C"></iframe></div>
-</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Hide reveal targets before first paint only when scripts run -->
+    <script>document.documentElement.classList.add('js')</script>
+    <title>Доброволець: шлях воїна Володимира Дев’яна</title>
+    <meta name="description" content="Історія добровольця Володимира Дев’яна із Голубиного на Свалявщині, який загинув 15 грудня 2022 року під Бахмутом. Книга батька «Доброволець. Спогади про сина»: читати онлайн і завантажити." />
+    <link rel="canonical" href="https://fatherson.com.ua/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1D2A22" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Доброволець" />
+    <meta property="og:title" content="Доброволець: шлях воїна Володимира Дев’яна" />
+    <meta property="og:description" content="Від мирного будівельника із Закарпаття до героя оборони Бахмута. Історія, розказана батьком. Читати книгу онлайн." />
+    <meta property="og:url" content="https://fatherson.com.ua/" />
+    <meta property="og:image" content="https://fatherson.com.ua/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Володимир Дев’ян у сосновому лісі, у кепці з тризубом" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": "Доброволець. Спогади про сина",
+        "author": { "@type": "Person", "name": "Володимир Дев’ян" },
+        "isbn": "978-617-8390-39-6",
+        "inLanguage": "uk",
+        "datePublished": "2024",
+        "publisher": { "@type": "Organization", "name": "ФОП Ребрик А. І." },
+        "url": "https://fatherson.com.ua/",
+        "about": { "@type": "Person", "name": "Дев’ян Володимир Володимирович", "deathDate": "2022-12-15" }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p>Для перегляду сторінки увімкніть JavaScript. Книгу можна <a href="/book/dobrovolets.pdf">завантажити у форматі PDF</a>.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

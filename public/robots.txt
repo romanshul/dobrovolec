@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fatherson.com.ua/sitemap.xml

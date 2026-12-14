@@ -1,0 +1,47 @@
+/* Shared base for landing variants E, F, G: paper background, layout, lightbox, motion safety */
+:root { --nav-h: 64px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  background-color: #F2ECDC;
+  /* Map grid + topographic contours (the background the user wants to keep) */
+  background-image:
+    url("topo.svg"),
+    linear-gradient(rgba(120,112,86,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,112,86,.09) 1px, transparent 1px);
+  background-size: 1200px 900px, 56px 56px, 56px 56px;
+}
+a { color: inherit; }
+img, video { max-width: 100%; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.split.rev { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.text { max-width: 38rem; }
+.table-wrap { overflow-x: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #fff; padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* Lightbox */
+dialog.lightbox { width: min(96vw, 70rem); max-height: 94vh; padding: 0; border: 0; background: #111; color: #eee; }
+dialog.lightbox::backdrop { background: rgba(12,14,12,.86); }
+.lightbox .stage { display: grid; place-items: center; background: #000; }
+.lightbox .stage img, .lightbox .stage video { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; }
+.lightbox .bar { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; font-size: 1rem; }
+.lightbox .bar p { margin: 0; flex: 1; }
+.lightbox button { font: inherit; background: transparent; color: #eee; border: 1px solid #666; border-radius: 4px; padding: .45rem .8rem; cursor: pointer; }
+.lightbox button:hover { border-color: #ccc; }
+
+@media (max-width: 860px) {
+  .split, .split.rev { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+[hidden] { display: none !important; }
+html.js { scroll-behavior: auto; }
