@@ -16,5 +16,5 @@ services:
       - ./nginx/fatherson.com.ua.conf:/etc/nginx/conf.d/fatherson.com.ua.conf:ro
       - /etc/letsencrypt/live/fatherson.com.ua/fullchain.pem:/etc/nginx/certs/fatherson-fullchain.pem:ro
       - /etc/letsencrypt/live/fatherson.com.ua/privkey.pem:/etc/nginx/certs/fatherson-privkey.pem:ro
-    depends_on:
-      - fatherson
+    # No depends_on needed: upstream "fatherson_com_ua" resolves at request time
+    # (see edge/upstream-fatherson.conf), like kiwano_demo.
