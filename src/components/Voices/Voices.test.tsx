@@ -11,3 +11,11 @@ describe('Voices', () => {
     expect(screen.queryByText('Побратим Б')).not.toBeInTheDocument()
   })
 })
+
+describe('Voices paragraphs', () => {
+  it('splits a long testimony into separate paragraphs on blank lines', () => {
+    const { container } = render(<Voices items={[{ text: 'Перший абзац.\n\nДругий абзац.', author: 'Побратим В' }]} />)
+    const paragraphs = container.querySelectorAll('blockquote p')
+    expect([...paragraphs].map(p => p.textContent)).toEqual(['Перший абзац.', 'Другий абзац.'])
+  })
+})

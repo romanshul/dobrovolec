@@ -16,10 +16,11 @@ export const frames: Frame[] = [
   { kind: 'photo', src: `${P}/cemetery.jpg`, width: 1400, height: 2087, alt: 'Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища', caption: 'Дитина з букетом жовтих і синіх квітів іде дорогою військового кладовища' },
   { kind: 'video', src: `${V}/short-bakhmut.mp4`, poster: `${V}/short-bakhmut.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Відео з окопу під Бахмутом', caption: 'Бахмут, 128 бригада' },
   { kind: 'video', src: `${V}/short-selfie.mp4`, poster: `${V}/short-selfie.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Відео-селфі Володимира', caption: 'Володимир' },
-  { kind: 'video', src: `${V}/short-field.mp4`, poster: `${V}/short-field.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Відео лісосмуги', caption: 'Лісосмуга' },
-  { kind: 'video', src: `${V}/short-armour.mp4`, poster: `${V}/short-armour.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Відео поля і військової техніки', caption: 'Поле і техніка' },
+  { kind: 'video', src: `${V}/short-field.mp4`, poster: `${V}/short-field.jpg`, posterWidth: 390, posterHeight: 720, vertical: true, alt: 'Відео лісосмуги', caption: 'Лісосмуга' },
+  { kind: 'video', src: `${V}/short-armour.mp4`, poster: `${V}/short-armour.jpg`, posterWidth: 390, posterHeight: 720, vertical: true, alt: 'Відео поля і військової техніки', caption: 'Поле і техніка' },
+  { kind: 'video', src: `${V}/short-butterfly.mp4`, poster: `${V}/short-butterfly.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Метелик сідає на палець руки в тактичній рукавиці посеред поля', caption: 'Метелик' },
   { kind: 'video', src: `${V}/film-memory.mp4`, poster: `${V}/film-memory.jpg`, posterWidth: 720, posterHeight: 556, vertical: false, alt: 'Фільм пам’яті', caption: 'Фільм пам’яті. Фотографії Володимира від юності до фронту' },
-  { kind: 'video', src: `${V}/film-comrades.mp4`, poster: `${V}/film-comrades.jpg`, posterWidth: 480, posterHeight: 656, vertical: false, alt: 'Фільм «Його війна»', caption: 'Його війна. Фото і відео з фронту та слова побратимів' },
+  { kind: 'video', src: `${V}/film-comrades.mp4`, poster: `${V}/film-comrades.jpg`, posterWidth: 520, posterHeight: 720, vertical: false, alt: 'Фільм «Його війна»', caption: 'Його війна. Фото і відео з фронту та слова побратимів' },
 ]
 
 export const awards: Award[] = [
