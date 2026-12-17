@@ -19,6 +19,7 @@ export const frames: Frame[] = [
   { kind: 'video', src: `${V}/short-field.mp4`, poster: `${V}/short-field.jpg`, posterWidth: 390, posterHeight: 720, vertical: true, alt: 'Відео лісосмуги', caption: 'Лісосмуга' },
   { kind: 'video', src: `${V}/short-armour.mp4`, poster: `${V}/short-armour.jpg`, posterWidth: 390, posterHeight: 720, vertical: true, alt: 'Відео поля і військової техніки', caption: 'Поле і техніка' },
   { kind: 'video', src: `${V}/short-butterfly.mp4`, poster: `${V}/short-butterfly.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Метелик сідає на палець руки в тактичній рукавиці посеред поля', caption: 'Метелик' },
+  { kind: 'video', src: `${V}/short-depot.mp4`, poster: `${V}/short-depot.jpg`, posterWidth: 480, posterHeight: 864, vertical: true, alt: 'Школа в селі Любимівка, де під час першого бою був штаб кадирівців: штабелі ящиків із боєприпасами в коридорах', caption: 'Любимівка, школа. Перший бій: тут був штаб кадирівців' },
   { kind: 'video', src: `${V}/film-memory.mp4`, poster: `${V}/film-memory.jpg`, posterWidth: 720, posterHeight: 556, vertical: false, alt: 'Фільм пам’яті', caption: 'Фільм пам’яті. Фотографії Володимира від юності до фронту' },
   { kind: 'video', src: `${V}/film-comrades.mp4`, poster: `${V}/film-comrades.jpg`, posterWidth: 520, posterHeight: 720, vertical: false, alt: 'Фільм «Його війна»', caption: 'Його війна. Фото і відео з фронту та слова побратимів' },
 ]
