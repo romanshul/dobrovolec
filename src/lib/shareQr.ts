@@ -13,6 +13,8 @@ export interface ShareDeps {
   preferShareSheet: boolean
   canShare?: (data: ShareData) => boolean
   writeText?: (text: string) => Promise<void>
+  // Takes a pending blob: Safari only allows clipboard writes started inside the click
+  writeImage?: (png: Promise<Blob>) => Promise<void>
   fetchQr: (src: string) => Promise<Blob>
   download: () => void
 }
@@ -72,6 +74,9 @@ export function browserShareDeps(download: () => void): ShareDeps {
     preferShareSheet: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
     canShare: nav?.canShare ? data => nav.canShare(data) : undefined,
     writeText: nav?.clipboard?.writeText ? text => nav.clipboard.writeText(text) : undefined,
+    writeImage: nav?.clipboard?.write && typeof ClipboardItem !== 'undefined'
+      ? png => nav.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      : undefined,
     fetchQr: preloadQr,
     download,
   }
