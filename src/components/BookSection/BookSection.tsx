@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal'
+import QrShare from '../QrShare/QrShare'
 import { site } from '../../content/site'
 
 export default function BookSection({ onRead }: { onRead: () => void }) {
@@ -24,6 +25,7 @@ export default function BookSection({ onRead }: { onRead: () => void }) {
               <img className="code" src={site.qr} alt="QR-код сторінки fatherson.com.ua" width={100} height={100} loading="lazy" />
             </div>
             <p>Наведіть камеру телефона на код, щоб відкрити цю сторінку. Його можна роздрукувати й вкласти в книгу.</p>
+            <QrShare />
           </Reveal>
         </div>
       </div>

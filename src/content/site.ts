@@ -1,4 +1,6 @@
 export const site = {
+  url: 'https://fatherson.com.ua/',
+  shareTitle: 'Доброволець: шлях воїна Володимира Дев’яна',
   name: 'Володимир Дев’ян',
   fullName: 'Дев’ян Володимир Володимирович',
   deathDate: '2022-12-15',
@@ -20,4 +22,5 @@ export const site = {
     height: 2087,
   },
   qr: '/qr/fatherson-qr.svg',
+  qrPng: '/qr/fatherson-qr.png',
 } as const

@@ -375,3 +375,11 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
 @media (min-width: 900px) { .voice-wide blockquote { columns: 2; column-gap: 2.5rem; } .voice-wide blockquote p { break-inside: avoid; } }
 .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .voices { grid-template-columns: minmax(0, 1fr); } }
+
+/* QR share: share sheet button, download link and a polite status line */
+.qr-share { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.qr-share .btn { cursor: pointer; background: transparent; color: inherit; }
+.qr-share .btn:disabled { opacity: .6; cursor: progress; }
+.qr-download { color: inherit; font-size: 1rem; text-underline-offset: .2em; }
+.qr .qr-status { flex-basis: 100%; max-width: none; min-height: 1.4em; font-size: .95rem; opacity: .85; }
+.qr .qr-status:empty { min-height: 0; }
