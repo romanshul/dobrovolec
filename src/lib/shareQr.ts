@@ -9,6 +9,8 @@ export interface ShareTarget {
 // Browser capabilities are injected so the fallback chain can be tested
 export interface ShareDeps {
   share?: (data: ShareData) => Promise<void>
+  // Desktop share popovers are easy to miss, so only touch devices get the share sheet
+  preferShareSheet: boolean
   canShare?: (data: ShareData) => boolean
   writeText?: (text: string) => Promise<void>
   fetchQr: (src: string) => Promise<Blob>
@@ -28,7 +30,7 @@ async function qrFile(target: ShareTarget, deps: ShareDeps): Promise<File | null
 
 // Share sheet with the QR image, then link only, then clipboard, then download
 export async function shareQr(target: ShareTarget, deps: ShareDeps): Promise<ShareOutcome> {
-  if (deps.share) {
+  if (deps.share && deps.preferShareSheet) {
     const file = await qrFile(target, deps)
     const withFile: ShareData | null = file ? { files: [file], title: target.title, text: `${target.title}\n${target.url}` } : null
     const data = withFile && deps.canShare?.(withFile) ? withFile : { title: target.title, url: target.url }
@@ -51,17 +53,26 @@ export async function shareQr(target: ShareTarget, deps: ShareDeps): Promise<Sha
   return 'downloaded'
 }
 
+// Cached so the share sheet opens within the tap gesture instead of after a network wait
+let qrBlob: Promise<Blob> | undefined
+
+export function preloadQr(src: string): Promise<Blob> {
+  qrBlob ??= fetch(src).then(res => {
+    if (!res.ok) throw new Error(`QR fetch failed: ${res.status}`)
+    return res.blob()
+  })
+  qrBlob.catch(() => { qrBlob = undefined })
+  return qrBlob
+}
+
 export function browserShareDeps(download: () => void): ShareDeps {
   const nav = typeof navigator === 'undefined' ? undefined : navigator
   return {
     share: nav?.share ? data => nav.share(data) : undefined,
+    preferShareSheet: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
     canShare: nav?.canShare ? data => nav.canShare(data) : undefined,
     writeText: nav?.clipboard?.writeText ? text => nav.clipboard.writeText(text) : undefined,
-    fetchQr: async src => {
-      const res = await fetch(src)
-      if (!res.ok) throw new Error(`QR fetch failed: ${res.status}`)
-      return res.blob()
-    },
+    fetchQr: preloadQr,
     download,
   }
 }

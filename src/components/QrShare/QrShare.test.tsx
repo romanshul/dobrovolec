@@ -4,6 +4,7 @@ import QrShare from './QrShare'
 import type { ShareDeps } from '../../lib/shareQr'
 
 const baseDeps = (overrides: Partial<ShareDeps>): ShareDeps => ({
+  preferShareSheet: true,
   fetchQr: async () => new Blob(['png'], { type: 'image/png' }),
   download: vi.fn(),
   ...overrides,

@@ -6,6 +6,7 @@ const target = { url: 'https://fatherson.com.ua/', title: 'Доброволец�
 function deps(overrides: Partial<ShareDeps> = {}): ShareDeps {
   return {
     share: undefined,
+    preferShareSheet: true,
     canShare: undefined,
     writeText: undefined,
     fetchQr: async () => png,
@@ -53,5 +54,13 @@ describe('shareQr', () => {
     const result = await shareQr(target, deps({ writeText, download }))
     expect(result).toBe('downloaded')
     expect(download).toHaveBeenCalled()
+  })
+
+  it('copies the link on desktop even when a share sheet exists', async () => {
+    const share = vi.fn(async () => {})
+    const writeText = vi.fn(async () => {})
+    const result = await shareQr(target, deps({ share, canShare: () => true, writeText, preferShareSheet: false }))
+    expect(result).toBe('copied')
+    expect(share).not.toHaveBeenCalled()
   })
 })

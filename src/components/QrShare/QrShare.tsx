@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react'
-import { browserShareDeps, shareQr, type ShareDeps, type ShareOutcome } from '../../lib/shareQr'
+import { useEffect, useRef, useState } from 'react'
+import { browserShareDeps, preloadQr, shareQr, type ShareDeps, type ShareOutcome } from '../../lib/shareQr'
 import { site } from '../../content/site'
 
 const MESSAGES: Record<ShareOutcome, string> = {
   shared: '',
   cancelled: '',
-  copied: 'Посилання скопійовано. Надішліть його або завантажте QR-код.',
+  copied: 'Посилання скопійовано. Вставте його в повідомлення або завантажте QR-код.',
   downloaded: 'QR-код завантажено.',
 }
 
@@ -13,6 +13,10 @@ export default function QrShare({ deps }: { deps?: ShareDeps }) {
   const downloadRef = useRef<HTMLAnchorElement>(null)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    if (!deps) preloadQr(site.qrPng).catch(() => {})
+  }, [deps])
 
   async function onShare() {
     setBusy(true)
