@@ -38,6 +38,11 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
   useEffect(() => {
     const dlg = dialogRef.current
     if (dlg && !dlg.open) dlg.showModal()
+    // Lock the site behind the reader: no second scrollbar, no scrolling the page underneath
+    const root = document.documentElement
+    const before = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => { root.style.overflow = before }
   }, [])
 
   // showModal focuses the first control; move focus to the pages so arrows, PageDown and Space scroll the book
@@ -49,7 +54,8 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
   function onKeyDown(e: React.KeyboardEvent) {
     const scroll = SCROLL_KEYS[e.key]
     const el = scrollRef.current
-    if (!scroll || !el || e.target === el || e.altKey || e.ctrlKey || e.metaKey) return
+    // The page field and slider use arrows, Home and End themselves
+    if (!scroll || !el || e.target === el || e.target instanceof HTMLInputElement || e.altKey || e.ctrlKey || e.metaKey) return
     e.preventDefault()
     el.scrollTop = Math.max(0, Math.min(scroll(el), el.scrollHeight))
   }
@@ -71,13 +77,26 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
 
   const onVisible = useCallback((n: number) => setCurrent(n), [])
 
+  // Typed page number while the field is being edited; null shows the current page
+  const [draft, setDraft] = useState<string | null>(null)
+
+  function goTo(n: number) {
+    if (!doc || Number.isNaN(n)) return
+    const page = Math.min(Math.max(1, Math.round(n)), doc.numPages)
+    scrollRef.current?.querySelector<HTMLElement>(`[aria-label="Сторінка ${page}"]`)?.scrollIntoView({ block: 'start' })
+    setCurrent(page)
+  }
+
+  function commitDraft() {
+    if (draft !== null && draft.trim() !== '') goTo(Number(draft))
+    setDraft(null)
+  }
+
   return (
     <dialog ref={dialogRef} className="reader" aria-label="Читати книгу «Доброволець»" onClose={onClose} onKeyDown={onKeyDown}>
       <div className="reader-bar">
         <p className="reader-title">{site.book.title}</p>
-        <p className="reader-count" aria-live="polite">
-          {doc ? `Сторінка ${current} з ${doc.numPages}` : failed ? 'Не вдалося відкрити книгу' : 'Відкриваємо книгу…'}
-        </p>
+        {!doc && <p className="reader-count" aria-live="polite">{failed ? 'Не вдалося відкрити книгу' : 'Відкриваємо книгу…'}</p>}
         <a className="reader-btn" href={site.book.pdf} download>Завантажити PDF</a>
         <button type="button" className="reader-btn" onClick={() => dialogRef.current?.close()}>Закрити</button>
       </div>
@@ -89,6 +108,37 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
           <ReaderPage key={i + 1} doc={doc} pageNumber={i + 1} scrollRoot={scrollRoot} onVisible={onVisible} />
         ))}
       </div>
+      {doc && (
+        <nav className="reader-nav" aria-label="Перехід по сторінках">
+          <button type="button" className="reader-btn reader-step" aria-label="Попередня сторінка" onClick={() => goTo(current - 1)} disabled={current <= 1}>‹</button>
+          <input
+            type="range"
+            className="reader-slider"
+            min={1}
+            max={doc.numPages}
+            value={current}
+            aria-label="Перейти до сторінки"
+            aria-valuetext={`Сторінка ${current} з ${doc.numPages}`}
+            onChange={e => goTo(Number(e.target.value))}
+          />
+          <label className="reader-page-field">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={doc.numPages}
+              value={draft ?? String(current)}
+              aria-label="Номер сторінки"
+              onFocus={e => e.target.select()}
+              onChange={e => setDraft(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') commitDraft() }}
+              onBlur={commitDraft}
+            />
+            <span aria-hidden="true">з {doc.numPages}</span>
+          </label>
+          <button type="button" className="reader-btn reader-step" aria-label="Наступна сторінка" onClick={() => goTo(current + 1)} disabled={current >= doc.numPages}>›</button>
+        </nav>
+      )}
     </dialog>
   )
 }
