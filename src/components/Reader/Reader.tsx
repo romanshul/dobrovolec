@@ -6,6 +6,17 @@ import { loadDocument } from './pdf'
 import ReaderPage from './ReaderPage'
 import { site } from '../../content/site'
 
+// Keys that should scroll the book even while focus sits on a toolbar control.
+// Space is left out: on a button it must still press the button.
+const SCROLL_KEYS: Record<string, (el: HTMLElement) => number> = {
+  ArrowDown: el => el.scrollTop + 60,
+  ArrowUp: el => el.scrollTop - 60,
+  PageDown: el => el.scrollTop + el.clientHeight * 0.9,
+  PageUp: el => el.scrollTop - el.clientHeight * 0.9,
+  Home: () => 0,
+  End: el => el.scrollHeight,
+}
+
 interface ReaderProps {
   onClose: () => void
   startPage?: number
@@ -13,8 +24,13 @@ interface ReaderProps {
 
 export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
   const [scrollRoot, setScrollRoot] = useState<HTMLDivElement | null>(null)
+  // Same element as scrollRoot; the ref is what key handlers scroll
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const attachScroll = useCallback((el: HTMLDivElement | null) => {
+    scrollRef.current = el
+    setScrollRoot(el)
+  }, [])
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null)
   const [failed, setFailed] = useState(false)
   const [current, setCurrent] = useState(startPage)
@@ -22,9 +38,21 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
   useEffect(() => {
     const dlg = dialogRef.current
     if (dlg && !dlg.open) dlg.showModal()
-    // showModal focuses the first control; start on «Закрити» so Enter or Space never triggers a download
-    closeRef.current?.focus()
   }, [])
+
+  // showModal focuses the first control; move focus to the pages so arrows, PageDown and Space scroll the book
+  // (and Enter or Space can never trigger the download link)
+  useEffect(() => {
+    scrollRoot?.focus({ preventScroll: true })
+  }, [scrollRoot])
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    const scroll = SCROLL_KEYS[e.key]
+    const el = scrollRef.current
+    if (!scroll || !el || e.target === el || e.altKey || e.ctrlKey || e.metaKey) return
+    e.preventDefault()
+    el.scrollTop = Math.max(0, Math.min(scroll(el), el.scrollHeight))
+  }
 
   useEffect(() => {
     let alive = true
@@ -44,16 +72,16 @@ export default function Reader({ onClose, startPage = 1 }: ReaderProps) {
   const onVisible = useCallback((n: number) => setCurrent(n), [])
 
   return (
-    <dialog ref={dialogRef} className="reader" aria-label="Читати книгу «Доброволець»" onClose={onClose}>
+    <dialog ref={dialogRef} className="reader" aria-label="Читати книгу «Доброволець»" onClose={onClose} onKeyDown={onKeyDown}>
       <div className="reader-bar">
         <p className="reader-title">{site.book.title}</p>
         <p className="reader-count" aria-live="polite">
           {doc ? `Сторінка ${current} з ${doc.numPages}` : failed ? 'Не вдалося відкрити книгу' : 'Відкриваємо книгу…'}
         </p>
         <a className="reader-btn" href={site.book.pdf} download>Завантажити PDF</a>
-        <button type="button" ref={closeRef} className="reader-btn" onClick={() => dialogRef.current?.close()}>Закрити</button>
+        <button type="button" className="reader-btn" onClick={() => dialogRef.current?.close()}>Закрити</button>
       </div>
-      <div className="reader-scroll" ref={setScrollRoot}>
+      <div className="reader-scroll" ref={attachScroll} tabIndex={0} role="region" aria-label="Сторінки книги">
         {failed && (
           <p className="reader-error">Не вдалося відкрити книгу в браузері. <a href={site.book.pdf}>Відкрити PDF напряму</a>.</p>
         )}
